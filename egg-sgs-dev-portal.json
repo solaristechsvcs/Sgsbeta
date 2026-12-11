@@ -1,0 +1,31 @@
+{
+  "_comment": "Solaris Game Studio Dev Portal — Pterodactyl PTDL_v2 egg",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-12-10T00:00:00Z",
+  "name": "Solaris Game Studio Dev Portal",
+  "author": "admin@solaristechsvcs.com",
+  "description": "Dedicated Node.js 22 egg for SGS Dev Portal. Persistent config and build storage.",
+  "features": null,
+  "docker_images": {
+    "Node.js 22": "ghcr.io/parkervcp/yolks:nodejs_22"
+  },
+  "file_denylist": [],
+  "startup": "bash start.sh",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\":\"SGS Dev Portal listening\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\nset -eu\ncd /mnt/server\nif [ ! -f start.sh ]; then\n  if [ -n \"$(ls -A)\" ]; then echo 'Existing files detected; refusing to overwrite.'; exit 1; fi\n  git clone --branch main https://github.com/solaristechsvcs/Sgsbeta.git .\nfi\nnode setup.js\nnode -e 'const fs=require(\"fs\");const c=require(\"./config.js\");c.port=Number(process.env.SERVER_PORT || 3000);fs.writeFileSync(\"config.js\",\"module.exports = \"+JSON.stringify(c,null,2)+\";\\n\",{mode:384})'\nnpm install --omit=dev\n",
+      "container": "node:22-bookworm",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": []
+}
