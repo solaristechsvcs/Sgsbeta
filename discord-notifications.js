@@ -6,6 +6,7 @@ const events={
  build_deleted:['Project build removed',0xe67e22],
  account_deleted:['Account offboarded',0xed4245],
  project_deleted:['Project permanently deleted',0xed4245],
+ archive_deleted_early:['Archived project permanently removed early',0xed4245],
  archive_purged:['Retention expired — archive deleted',0xed4245]
 };
 module.exports=function({q,config}){
@@ -28,6 +29,7 @@ module.exports=function({q,config}){
      add('Performed by',row.username||'System');
      if(row.action==='account_deleted'){add('Former account',d.username);add('Projects archived',d.projects);add('Retention','30 calendar days');}
      if(row.action==='project_deleted'){add('Retention','Not applicable');add('Status','Permanently removed from the portal');add('File cleanup','Automatic cleanup; failed file removals are retried.');}
+     if(row.action==='archive_deleted_early'){add('Retention','Ended early by administrator');add('File cleanup','Automatic cleanup; failed file removals are retried.');}
      add('Version',d.version);add('Previous version',d.previous);
      if(row.action==='build_deleted'||row.action==='build_reset')add('Note','Portal state updated; disk cleanup may require administrator attention.');
      const res=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({allowed_mentions:{parse:[]},embeds:[{title:event[0],color:event[1],fields,timestamp:new Date(row.created_at).toISOString(),footer:{text:'SGS Dev Portal • Event '+row.id}}]}),signal:AbortSignal.timeout(10000)});
