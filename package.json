@@ -16,6 +16,7 @@
     "express-mysql-session": "^3.0.3",
     "helmet": "^8.1.0",
     "express-rate-limit": "^7.5.0",
-    "bcryptjs": "^3.0.2"
+    "bcryptjs": "^3.0.2",
+    "openid-client": "^6.6.0"
   }
 }
